@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="316" viewBox="0 0 1040 316" role="img" aria-labelledby="title desc">
+  <title id="title">One checkpoint serves two model names</title>
+  <desc id="desc">Train the adapter on eight H200s, convert it on CPU, then reuse the same node to serve both Beam and the intent classifier.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#516643"/></marker></defs>
+  <rect width="1040" height="316" rx="16" fill="#f8f6f0"/>
+  <g font-family="Arial, sans-serif" fill="#1e3207">
+    <g font-size="15" font-weight="bold" letter-spacing="1.5">
+      <text x="36" y="42">01   TRAIN ON 8 H200s</text>
+      <text x="408" y="42">02   CONVERT</text>
+      <text x="706" y="42">03   SERVE ON 8 H200s</text>
+    </g>
+    <rect x="36" y="75" width="308" height="116" rx="10" fill="#e4ebd6"/>
+    <rect x="408" y="75" width="234" height="116" rx="10" fill="#ece9df"/>
+    <rect x="706" y="75" width="298" height="116" rx="10" fill="#1e3207"/>
+    <g font-size="22" font-weight="bold">
+      <text x="56" y="110">NeMo AutoModel</text>
+      <text x="428" y="110">CPU export</text>
+      <text x="726" y="110" fill="#eff7dd">vLLM</text>
+    </g>
+    <g font-size="18">
+      <text x="56" y="143">9,000 labeled messages</text>
+      <text x="56" y="169">Rank-16 FP32 LoRA</text>
+      <text x="428" y="143">Split by expert</text>
+      <text x="428" y="169">Verify every tensor</text>
+      <text x="726" y="143" fill="white">beam → general chat</text>
+      <text x="726" y="169" fill="#d4f894">banking77 → intent label</text>
+    </g>
+    <g stroke="#516643" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M345 133H398"/><path d="M643 133H696"/>
+      <path d="M190 244V201"/><path d="M855 244V201"/>
+    </g>
+    <rect x="36" y="240" width="968" height="50" rx="8" fill="#d9eab9"/>
+    <text x="520" y="272" text-anchor="middle" font-size="20" font-weight="bold">Same frozen Beam checkpoint with NVFP4 experts</text>
+  </g>
+</svg>

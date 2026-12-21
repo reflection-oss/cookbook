@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="316" viewBox="0 0 1040 316" role="img" aria-labelledby="title desc">
+  <title id="title">Two requests to the same model server</title>
+  <desc id="desc">On test message 11 from PolyAI’s Banking77 dataset (CC BY 4.0), Beam chose card_delivery_estimate in 173 output tokens. The adapter chose the correct label card_arrival in 13.</desc>
+  <rect width="1040" height="316" rx="16" fill="#f8f6f0"/>
+  <g font-family="Arial, sans-serif" fill="#1e3207">
+    <text x="42" y="40" font-size="15" font-weight="bold" letter-spacing="2">BANKING77   /   TEST MESSAGE 11 OF 3,080</text>
+    <text x="42" y="86" font-size="30" font-weight="bold">“How do I track my card?”</text>
+    <path d="M42 113H998 M512 140V283" stroke="#cbcdbf" stroke-width="1.5"/>
+    <g font-size="19" fill="#445638">
+      <text x="42" y="155">Base Beam</text>
+      <text x="550" y="155">Beam with the Banking77 adapter</text>
+    </g>
+    <g font-family="Menlo, monospace" font-size="24">
+      <text x="42" y="199">card_delivery_estimate</text>
+      <text x="550" y="199" font-weight="bold">card_arrival</text>
+    </g>
+    <g font-size="18">
+      <text x="42" y="242" fill="#954420">Incorrect label</text>
+      <text x="550" y="242" fill="#305d12">Correct label</text>
+      <text x="42" y="276">173 output tokens</text>
+      <text x="550" y="276">13 output tokens</text>
+    </g>
+    <rect x="206" y="264" width="260" height="12" rx="3" fill="#a9b09c"/>
+    <rect x="706" y="264" width="19.54" height="12" rx="3" fill="#527828"/>
+  </g>
+</svg>
