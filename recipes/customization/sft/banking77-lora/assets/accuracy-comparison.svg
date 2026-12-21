@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="418" viewBox="0 0 1040 418" role="img" aria-labelledby="title desc">
+  <title id="title">Banking77 accuracy across reasoning settings</title>
+  <desc id="desc">Four untuned hosted models reach 78.1 to 81.7 percent. The self-hosted adapter with thinking off reaches 92.8 percent on the same test set.</desc>
+  <rect width="1040" height="418" rx="16" fill="#f8f6f0"/>
+  <g font-family="Arial, sans-serif" fill="#1e3207">
+    <text x="36" y="45" font-size="26" font-weight="bold">Accuracy on 3,080 test messages</text>
+    <circle cx="697" cy="38" r="4.3" fill="#f8f6f0" stroke="#936031" stroke-width="2.5"/>
+    <text x="712" y="44" font-size="17">Low effort</text>
+    <circle cx="862" cy="38" r="5" fill="#1e3207"/>
+    <text x="877" y="44" font-size="17">High effort</text>
+    <path d="M306 98V348" stroke="#d3d6c8"/>
+    <text x="306" y="88" text-anchor="middle" font-size="16" fill="#59624c">75%</text>
+    <path d="M466 98V348" stroke="#d3d6c8"/>
+    <text x="466" y="88" text-anchor="middle" font-size="16" fill="#59624c">80%</text>
+    <path d="M626 98V348" stroke="#d3d6c8"/>
+    <text x="626" y="88" text-anchor="middle" font-size="16" fill="#59624c">85%</text>
+    <path d="M786 98V348" stroke="#d3d6c8"/>
+    <text x="786" y="88" text-anchor="middle" font-size="16" fill="#59624c">90%</text>
+    <path d="M946 98V348" stroke="#d3d6c8"/>
+    <text x="946" y="88" text-anchor="middle" font-size="16" fill="#59624c">95%</text>
+    <text x="36" y="130" font-size="20">Beam 1.0</text>
+    <path d="M498.0 123H520.4" stroke="#979f85" stroke-width="2.5"/>
+    <circle cx="498.0" cy="123" r="4.3" fill="#f8f6f0" stroke="#936031" stroke-width="2.5"/>
+    <circle cx="520.4" cy="123" r="5" fill="#1e3207"/>
+    <text x="483.0" y="129" text-anchor="end" font-size="17" fill="#855023">81.0</text>
+    <text x="535.4" y="129" font-size="17">81.7</text>
+    <text x="36" y="179" font-size="20">DeepSeek V4.1 Flash</text>
+    <path d="M491.6 172H501.2" stroke="#979f85" stroke-width="2.5"/>
+    <circle cx="491.6" cy="172" r="4.3" fill="#f8f6f0" stroke="#936031" stroke-width="2.5"/>
+    <circle cx="501.2" cy="172" r="5" fill="#1e3207"/>
+    <text x="476.6" y="178" text-anchor="end" font-size="17" fill="#855023">80.8</text>
+    <text x="516.2" y="178" font-size="17">81.1</text>
+    <text x="36" y="228" font-size="20">GLM 5.3 Flash</text>
+    <path d="M443.6 221H504.4" stroke="#979f85" stroke-width="2.5"/>
+    <circle cx="443.6" cy="221" r="4.3" fill="#f8f6f0" stroke="#936031" stroke-width="2.5"/>
+    <circle cx="504.4" cy="221" r="5" fill="#1e3207"/>
+    <text x="428.6" y="227" text-anchor="end" font-size="17" fill="#855023">79.3</text>
+    <text x="519.4" y="227" font-size="17">81.2</text>
+    <text x="36" y="277" font-size="20">GLM 5.3</text>
+    <path d="M405.2 270H427.6" stroke="#979f85" stroke-width="2.5"/>
+    <circle cx="405.2" cy="270" r="4.3" fill="#f8f6f0" stroke="#936031" stroke-width="2.5"/>
+    <circle cx="427.6" cy="270" r="5" fill="#1e3207"/>
+    <text x="390.2" y="276" text-anchor="end" font-size="17" fill="#855023">78.1</text>
+    <text x="442.6" y="276" font-size="17">78.8</text>
+    <path d="M36 296H1004" stroke="#c3cbb4"/>
+    <text x="36" y="337" font-size="20" font-weight="bold">Beam + Banking77 LoRA</text>
+    <path d="M875.6 106V330" stroke="#5e812c" stroke-width="2" stroke-dasharray="5 6"/>
+    <path d="M875.6 320l10 10-10 10-10-10Z" fill="#527828"/>
+    <text x="895" y="337" font-size="21" font-weight="bold" fill="#375713">92.8%</text>
+    <text x="36" y="388" font-size="17" fill="#4a5741">The four baselines use hosted API defaults. The adapter runs on vLLM with thinking off.</text>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+# Python 3.12 on Linux. Use setup.sh to install the CUDA components in order.
+# Reproduce the optimizer and Beam tokenizer of the reference training run.
+torch==2.14.0
+transformer-engine[pytorch]==2.18
+transformers==5.20.2

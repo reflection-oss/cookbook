@@ -17,6 +17,7 @@ Beam works with the open-source training stacks below. Where a stack has its own
 
 | Recipe | What it does |
 | --- | --- |
+| [`banking77-lora/`](banking77-lora/) | Fine-tune Beam with NVFP4 and LoRA on one node with eight H200s. Banking77 accuracy rose from 81.1% to 92.8% and mean output fell from 113 to 14 tokens. |
 | [`distil-swe-agent/`](distil-swe-agent/) | Full fine-tuning of Gemma 4 E4B with FSDP on Beam's golden traces from synthetic SWE environments, on one node, roughly doubling the held-out environments solved |
 | [`reasoning-distillation/`](reasoning-distillation/) | Full fine-tuning of Gemma 4 (E4B, with E2B and 12B shown to generalise) with TRL and FSDP on tool-calling data with Beam-written reasoning, with BFCL v4 scores before and after |
 | [`sft_automodel_self_distillation/`](sft_automodel_self_distillation/) | Self-distillation of Beam on Triton kernel writing: verified own samples as SFT data, full-parameter fine-tuning with NeMo AutoModel on 8 nodes of 8 H200, pass@1 before and after; ships the task corpus and the data-generation scripts |

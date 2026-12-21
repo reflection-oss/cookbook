@@ -11,6 +11,7 @@ Each recipe is a complete run, not a sketch. It uses public or synthetic data an
 
 | Recipe | What it does |
 | --- | --- |
+| [Banking77 intent classification](sft/banking77-lora/) | Train a LoRA adapter on one H200 node and serve it alongside Beam using the same NVFP4 checkpoint |
 | [Self-distillation](sft/sft_automodel_self_distillation/) | Beam fine-tunes on its own verified Triton kernels, with no teacher model and no human-written kernels |
 | [SWE agent distillation](sft/distil-swe-agent/) | Gemma 4 E4B learns from Beam's passing traces in synthetic software-engineering environments |
 | [Tool-calling reasoning](sft/reasoning-distillation/) | Gemma 4 E4B learns to think briefly before it calls a tool, from thoughts Beam wrote |
@@ -39,7 +40,7 @@ Sizing for Beam-1.0-501B-A23B (501B total parameters, 23B active). A node is 8x 
 | --- | --- | --- | --- |
 | Data generation | [`data-synthesis`](data-synthesis/) | None | Inference only, via the API or a self-hosted deployment |
 | QLoRA, NF4 base | [`sft`](sft/) | ~29M to ~3.6B | 1x H200 node (measured) |
-| LoRA, NVFP4 base | [`sft`](sft/) | ~29M to ~3.6B | 1x H200 node |
+| LoRA, NVFP4 base | [Banking77](sft/banking77-lora/) | 3.64B | 1x H200 node (measured) |
 | LoRA, FP8 base | [`sft`](sft/) | ~29M to ~3.6B | 1x H200 node |
 | LoRA, BF16 base | [`sft`](sft/) | ~29M to ~3.6B | 2x H200 nodes |
 | Full fine-tuning | [`sft`](sft/) | All 501B | 3 to 8 H200 nodes |
@@ -48,14 +49,14 @@ Sizing for Beam-1.0-501B-A23B (501B total parameters, 23B active). A node is 8x 
 Notes on the table:
 
 - **Data generation** is not a training job. Call the API, or serve the model yourself with vLLM or SGLang.
-- **Trainable parameters** for the adapter rows run from about 29M with adapters on the attention projections only, to about 3.6B with adapters on the attention projections and the fused expert parameters.
+- **Trainable parameters** range from about 29M for attention projections alone to 3.64B for the projections and routed experts in the Banking77 recipe.
 - **QLoRA** keeps the base weights in NF4, about 250 GB, so the whole model fits on one node with room for activations and the adapter optimizer.
 - **NVFP4** matches the QLoRA footprint. FP4 tensor cores are native on Blackwell; on H200 the weights are dequantized for each matmul, so it fits like QLoRA but does not run faster.
 - **FP8** halves the BF16 model footprint to about 0.5 TB and runs natively on Hopper and Blackwell FP8 tensor cores.
 - **BF16 LoRA** keeps a frozen base of about 1.0 TB, which alone fills a node before activations and adapter states, so plan on two nodes.
 - **Full fine-tuning** holds parameters, gradients, and optimizer states for all 501B parameters. Plan on three to eight nodes, depending on optimizer precision and how the stack shards the model.
 - **RL post-training** holds the policy training state plus rollout generation and a reference model, so plan on four to eight nodes.
-- **All training rows except QLoRA are estimates** from the memory footprint. Measured numbers replace them as each recipe is verified.
+- **Training rows without a measured result are estimates** from the memory footprint. Measured numbers replace them as each recipe is verified.
 
 ## What each folder provides
 

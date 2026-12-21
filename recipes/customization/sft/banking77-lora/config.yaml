@@ -1,0 +1,124 @@
+# Beam-1.0 with frozen NVFP4 routed experts on one 8-GPU node.
+# Based on NeMo AutoModel's Beam Tulu-3 LoRA example. The non-expert
+# projections use BF16, the trainable rank-16 adapters use FP32.
+# 32 packs per update, one per GPU per microbatch, four accumulation steps.
+recipe: banking_recipe.Recipe
+
+step_scheduler:
+  global_batch_size: 32
+  local_batch_size: 1
+  ckpt_every_steps: 72
+  val_every_steps: 8
+  num_epochs: 2
+
+dist_env:
+  backend: nccl
+  timeout_minutes: 60
+
+rng:
+  _target_: nemo_automodel.components.training.rng.StatefulRNG
+  seed: 42
+  ranked: true
+
+model:
+  _target_: nemo_automodel.NeMoAutoModelForCausalLM.from_pretrained
+  pretrained_model_name_or_path: reflection/Beam-1.0-501B-A23B-NVFP4
+  torch_dtype: bfloat16
+  backend:
+    _target_: nemo_automodel.components.models.common.BackendConfig
+    attn: te
+    linear: torch
+    rms_norm: torch_fp32
+    experts: torch_mm
+    dispatcher: torch
+    rope_fusion: false
+    enable_hf_state_dict_adapter: true
+    enable_fsdp_optimizations: false
+
+peft:
+  _target_: nemo_automodel.components._peft.lora.PeftConfig
+  target_modules:
+    - "*_proj"
+    - "*.experts"
+  dim: 16
+  alpha: 32
+  dropout: 0.0
+  lora_dtype: float32
+  expert_weight_format: nvfp4
+  use_triton: false
+
+checkpoint:
+  enabled: true
+  checkpoint_dir: checkpoints
+  model_save_format: safetensors
+  save_consolidated: false
+
+distributed:
+  strategy: fsdp2
+  tp_size: 1
+  cp_size: 1
+  pp_size: 1
+  ep_size: 8
+  sequence_parallel: false
+  activation_checkpointing: true
+  reshard_after_forward: true
+
+clip_grad_norm:
+  max_norm: 1.0
+
+loss_fn:
+  _target_: nemo_automodel.components.loss.masked_ce.MaskedCrossEntropy
+
+dataset:
+  _target_: nemo_automodel.components.datasets.llm.chat_dataset.ChatDataset
+  path_or_dataset_id: data/train.jsonl
+  chat_template: data/chat_template_minimal.jinja
+  shuffle_seed: 42
+  truncation: true
+  seq_length: 2048
+  padding: false
+  tokenizer:
+    _target_: transformers.AutoTokenizer.from_pretrained
+    pretrained_model_name_or_path: reflection/Beam-1.0-501B-A23B-NVFP4
+
+validation_dataset:
+  _target_: nemo_automodel.components.datasets.llm.chat_dataset.ChatDataset
+  path_or_dataset_id: data/val.jsonl
+  chat_template: data/chat_template_minimal.jinja
+  truncation: true
+  seq_length: 2048
+  padding: false
+  tokenizer:
+    _target_: transformers.AutoTokenizer.from_pretrained
+    pretrained_model_name_or_path: reflection/Beam-1.0-501B-A23B-NVFP4
+
+packed_sequence:
+  packed_sequence_size: 2048
+
+dataloader:
+  _target_: torchdata.stateful_dataloader.StatefulDataLoader
+  collate_fn: nemo_automodel.components.datasets.utils.packed_sequence_thd_collater
+  shuffle: true
+  drop_last: false
+  num_workers: 0
+  pin_memory: false
+
+validation_dataloader:
+  _target_: torchdata.stateful_dataloader.StatefulDataLoader
+  collate_fn: nemo_automodel.components.datasets.utils.packed_sequence_thd_collater
+  shuffle: false
+  drop_last: false
+  num_workers: 0
+  pin_memory: false
+
+optimizer:
+  _target_: torch.optim.AdamW
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  lr: 1.0e-4
+  weight_decay: 0.0
+
+lr_scheduler:
+  lr_decay_style: cosine
+  lr_warmup_steps: 10
+  min_lr: 1.0e-5
